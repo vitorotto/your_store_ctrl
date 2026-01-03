@@ -1,5 +1,7 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 class StoreModel {
-  final String? id;
+  final String uid;
   final String? imageUrl;
   final String email;
   final String storeName;
@@ -7,7 +9,7 @@ class StoreModel {
   final StoreAdressModel adress;
 
   StoreModel({
-    this.id,
+    required this.uid,
     this.imageUrl,
     required this.email,
     required this.storeName,
@@ -15,14 +17,14 @@ class StoreModel {
     required this.adress,
   });
 
-  factory StoreModel.fromJSON(Map<String, dynamic> json, {String? id}) {
+  factory StoreModel.fromJSON(DocumentSnapshot doc) {
     return StoreModel(
-      id: id,
-      imageUrl: json['imageUrl'] as String?,
-      email: json['email'],
-      storeName: json['storeName'],
-      ownerName: json['ownerName'],
-      adress: StoreAdressModel.fromJSON(json['adress']),
+      uid: doc['uid'],
+      imageUrl: doc['imageUrl'] as String?,
+      email: doc['email'],
+      storeName: doc['storeName'],
+      ownerName: doc['ownerName'],
+      adress: StoreAdressModel.fromJSON(doc['adress']),
     );
   }
 
