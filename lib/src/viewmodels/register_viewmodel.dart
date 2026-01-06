@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:your_store_ctrl/src/models/store_model.dart';
 import 'package:your_store_ctrl/src/repositories/auth_repository.dart';
 import 'package:your_store_ctrl/src/repositories/store_repository.dart';
@@ -9,23 +10,30 @@ class RegisterViewModel extends ChangeNotifier {
 
   RegisterViewModel(this.authRepo, this.storeRepo);
 
-  Future<void> registerStore({
-    required String email,
-    required String password,
-    required String storeName,
-    required String ownerName,
-    required String country,
-    required String state,
-    required String city,
-    required String neighborhood,
-    required String street,
-    required String num,
-  }) async {
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
+  final storeNameController = TextEditingController();
+  final ownerNameController = TextEditingController();
+  final countryController = TextEditingController();
+  final stateController = TextEditingController();
+  final cityController = TextEditingController();
+  final neighborhoodController = TextEditingController();
+  final streetController = TextEditingController();
+  final numController = TextEditingController();
+
+  bool isLoading = false;
+  String? errorMessage;
+
+  Future<bool> registerStore() async {
+    isLoading = true;
+    errorMessage = null;
+    notifyListeners();
+
     try {
       // Create account on Firebase Auth
       await authRepo.createNewUserStoreWithEmailAndPassword(
-        emailAddress: email,
-        password: password,
+        emailAddress: emailController.text.trim(),
+        password: passwordController.text.trim(),
       );
 
       // get current user uid
@@ -34,24 +42,30 @@ class RegisterViewModel extends ChangeNotifier {
         // create object Model
         final newStore = StoreModel(
           uid: uid,
-          email: email,
-          storeName: storeName,
-          ownerName: ownerName,
+          email: emailController.text.trim(),
+          storeName: storeNameController.text.trim(),
+          ownerName: ownerNameController.text.trim(),
           adress: StoreAdressModel(
-            country: country,
-            state: state,
-            city: city,
-            neighborhood: neighborhood,
-            street: street,
-            num: num,
+            country: countryController.text.trim(),
+            state: stateController.text.trim(),
+            city: cityController.text.trim(),
+            neighborhood: neighborhoodController.text.trim(),
+            street: streetController.text.trim(),
+            num: numController.text.trim(),
           ),
         );
 
         // Save the new store on Firestore database
         await storeRepo.saveStoreData(newStore);
       }
+      isLoading = false;
+      notifyListeners();
+      return true;
     } catch (e) {
-      rethrow;
+      isLoading = false;
+      errorMessage = e.toString();
+      notifyListeners();
+      return false;
     }
   }
 }

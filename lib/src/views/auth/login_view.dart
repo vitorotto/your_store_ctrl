@@ -6,6 +6,7 @@ import 'package:your_store_ctrl/src/views/auth/components/initial_layout_screen.
 
 import 'components/blue_card_layout.dart';
 import 'components/custom_text_field.dart';
+import 'register_view.dart';
 
 class LoginView extends StatelessWidget {
   const LoginView({super.key});
@@ -86,10 +87,10 @@ class LoginView extends StatelessWidget {
               const Text("Não tem uma conta? "),
               GestureDetector(
                 onTap: () {
-                  // Navigator.pushReplacement(
-                  //   context,
-                  //   MaterialPageRoute(builder: (context) => RegisterView()),
-                  // );
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(builder: (context) => RegisterView()),
+                  );
                 },
                 child: const Text(
                   "Cadastre-se",
